@@ -6,6 +6,13 @@
  *
  *  - skrot_url          — link do skrótu na YouTube. JEGO obecność = mecz
  *                         „ma wideo" (decyzja #9); status_wideo NIE istnieje.
+ *  - skrot_nieosadzalny — flaga redaktora „film tylko na YouTube / nie osadzaj"
+ *                         (P-o). Dotyczy LINKU YT (nie danych api-football), więc
+ *                         mieszka TU, obok skrot_url — NIE w match_data (#3/#10).
+ *                         Ręczna (wariant B): sygnał automatyczny (status.embeddable)
+ *                         odrzucony — oEmbed niewiarygodny, Data API = nowy sekret+quota
+ *                         dla zerowej pewności. Motyw czyta ją, by zamiast pełnego
+ *                         playera pokazać stan „Obejrzyj na YouTube".
  *  - skrot_duration     — czas trwania MM:SS. Faza 1 tylko DEFINIUJE pole;
  *                         ręczne wpisywanie do czasu slice'a YouTube Data API
  *                         (Faza 5, D1.5).
@@ -40,6 +47,15 @@ function hajlajty_match_register_acf_fields() {
 					'name'         => 'skrot_url',
 					'type'         => 'url',
 					'instructions' => 'Wklej pełny link do filmu na YouTube. Wypełnione pole = mecz „ma wideo".',
+				),
+				array(
+					'key'           => 'field_skrot_nieosadzalny',
+					'label'         => 'Skrót nieosadzalny (tylko YouTube)',
+					'name'          => 'skrot_nieosadzalny',
+					'type'          => 'true_false',
+					'instructions'  => 'Zaznacz, jeśli YouTube pokazuje „Właściciel filmu wyłączył możliwość odtwarzania na innych stronach" (typowe dla kanału FIFA). Wtedy zamiast playera pokażemy miniaturę z przyciskiem „Obejrzyj na YouTube".',
+					'ui'            => 1,
+					'default_value' => 0,
 				),
 				array(
 					'key'          => 'field_skrot_duration',
